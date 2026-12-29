@@ -1,0 +1,67 @@
+name: Restricted project checks
+on:
+  push:
+    branches: [exp-func-cache]
+permissions:
+  contents: read
+concurrency:
+  group: r1-func-cache
+  cancel-in-progress: true
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          ref: cf0a32babc7e9e54941c2ada4f85fc0797bf9962
+          persist-credentials: false
+      - name: Verify checked-out source
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = "cf0a32babc7e9e54941c2ada4f85fc0797bf9962"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+          cache: true
+      - shell: bash
+        run: make test
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          ref: cf0a32babc7e9e54941c2ada4f85fc0797bf9962
+          persist-credentials: false
+      - name: Verify checked-out source
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = "cf0a32babc7e9e54941c2ada4f85fc0797bf9962"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+          cache: true
+      - shell: bash
+        run: make check
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          ref: cf0a32babc7e9e54941c2ada4f85fc0797bf9962
+          persist-credentials: false
+      - name: Verify checked-out source
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = "cf0a32babc7e9e54941c2ada4f85fc0797bf9962"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+          cache: true
+      - shell: bash
+        run: go build ./cmd/func

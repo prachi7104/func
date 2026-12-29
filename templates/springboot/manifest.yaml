@@ -1,8 +1,0 @@
-buildEnvs:
-  - name: BP_NATIVE_IMAGE
-    value: "false"
-  - name: BP_JVM_VERSION
-    value: "21"
-healthEndpoints:
-  liveness: /actuator/health
-  readiness: /actuator/health
